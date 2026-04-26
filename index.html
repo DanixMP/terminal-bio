@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal portfolio website that presents entirely as a Unix terminal">
+  <title>Terminal.bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="terminal-window" id="terminal-window">
+    <div class="terminal-titlebar">
+      <div class="titlebar-buttons">
+        <span class="titlebar-button titlebar-button--close" id="close-btn"></span>
+        <span class="titlebar-button titlebar-button--minimize" id="minimize-btn"></span>
+        <span class="titlebar-button titlebar-button--maximize" id="theme-btn"></span>
+      </div>
+      <div class="titlebar-title" id="terminal-title">visitor@terminal.dev — bash — 80×24</div>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+      <div class="terminal-input-line">
+        <span class="terminal-prompt" id="terminal-prompt">visitor@terminal.dev:~$</span>
+        <input 
+          type="text" 
+          class="terminal-input" 
+          id="terminal-input" 
+          autocomplete="off" 
+          autocorrect="off" 
+          autocapitalize="off" 
+          spellcheck="false"
+          aria-label="Terminal command input"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Power Off Overlay -->
+  <div class="power-off-overlay" id="power-off-overlay">
+    <div style="text-align: center; color: #666; margin-bottom: 30px;">
+      <div style="font-size: 18px;">Terminal is sleeping...</div>
+    </div>
+    <button class="power-on-button" id="power-on-btn">
+      <svg class="power-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3V12M18.3611 5.64001C19.6195 6.8988 20.4764 8.50246 20.8234 10.2482C21.1704 11.994 20.992 13.8034 20.3107 15.4478C19.6295 17.0921 18.4759 18.4976 16.9959 19.4864C15.5159 20.4752 13.776 21.0029 11.9961 21.0029C10.2162 21.0029 8.47625 20.4752 6.99627 19.4864C5.51629 18.4976 4.36274 17.0921 3.68146 15.4478C3.00019 13.8034 2.82179 11.994 3.16882 10.2482C3.51584 8.50246 4.37272 6.8988 5.6311 5.64001" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Minimize Popup -->
+  <div class="minimize-popup" id="minimize-popup">
+    <div style="font-size: 24px; margin-bottom: 10px;">👋</div>
+    <div>I'm still here!</div>
+    <div style="font-size: 12px; color: var(--c-dim); margin: 10px 0;">Let's not waste energy...</div>
+    <button onclick="restoreTerminal()">Restore</button>
+  </div>
+
+  <!-- Theme Selector -->
+  <div class="theme-selector" id="theme-selector">
+    <div style="font-size: 20px; margin-bottom: 15px;">🎨 Choose Theme</div>
+    <div>
+      <button class="theme-button" onclick="setTheme('default')">Default</button>
+      <button class="theme-button" onclick="setTheme('matrix')">Matrix</button>
+      <button class="theme-button" onclick="setTheme('cyberpunk')">Cyberpunk</button>
+      <button class="theme-button" onclick="setTheme('retro')">Retro</button>
+    </div>
+    <div style="margin-top: 15px;">
+      <button class="theme-button" onclick="closeThemeSelector()" style="background-color: var(--c-red);">Cancel</button>
+    </div>
+  </div>
+  <div class="mobile-keyboard-shortcuts" id="mobile-shortcuts">
+    <button class="shortcut-btn" data-action="tab">Tab</button>
+    <button class="shortcut-btn" data-action="up">↑</button>
+    <button class="shortcut-btn" data-action="down">↓</button>
+    <button class="shortcut-btn" data-action="clear">Ctrl+L</button>
+  </div>
+  <script type="module" src="src/terminal.js"></script>
+</body>
+</html>

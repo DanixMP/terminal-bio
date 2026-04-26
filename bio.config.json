@@ -1,0 +1,37 @@
+{
+  "identity": {
+    "name": "Mahdi Pourghaffar",
+    "title": "Computer Engineering Student · LLMs · Flutter · FUN",
+    "location": "Urmia, IR",
+    "bio": "Name what you need and rest.",
+    "email": "mahdipur97@gmail.com",
+    "github": "DanixMP"
+  },
+  "links": {
+    "github": "https://github.com/DanixMP",
+    "linkedin": "",
+    "resume": "/resume.pdf"
+  },
+  "projects": [
+    {
+      "slug": "terminal-bio",
+      "name": "Terminal.bio",
+      "short": "Portfolio that lives in a terminal",
+      "description": "A personal portfolio website that presents entirely as a Unix terminal. No hero sections, no nav bars, no scroll animations. The visitor types commands and gets output — exactly like a real shell. Fork the repo, edit one file, push — done.",
+      "tech": ["Vanilla JS", "GitHub API", "GitHub Pages"],
+      "url": "https://github.com/DanixMP/terminal-bio",
+      "status": "active"
+    }
+  ],
+  "skills": {
+    "languages": ["Dart", "Python", "TypeScript"],
+    "ai": ["LLM APIs", "RAG", "multi-agent systems"],
+    "mobile": ["Flutter", "Firebase"],
+    "web": ["Vanilla JS", "React", "Vercel"]
+  },
+  "easter_eggs": {
+    "neofetch_ascii": "ascii/portrait.txt",
+    "hire_me_email": "mahdipur97@gmail.com",
+    "hire_me_subject": "Oh Hello we Need such ..."
+  }
+}

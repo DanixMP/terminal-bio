@@ -1,0 +1,449 @@
+/* Terminal.bio — Styles */
+
+:root {
+  /* Color tokens (terminal palette) */
+  --c-green:  #97C459;
+  --c-yellow: #EF9F27;
+  --c-red:    #de5454;
+  --c-blue:   #85B7EB;
+  --c-purple: #AFA9EC;
+  --c-dim:    #555555;
+  --c-white:  #e8e8e8;
+  --c-prompt: #5DCAA5;
+  --c-bg:     #0f0f0f;
+  --c-window-bg: #1a1a1a;
+  
+  /* Titlebar button colors */
+  --c-btn-close: #ff5f56;
+  --c-btn-minimize: #ffbd2e;
+  --c-btn-maximize: #27c93f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  background-color: var(--c-bg);
+  color: var(--c-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.terminal-window {
+  width: 100%;
+  max-width: 900px;
+  height: 600px;
+  background-color: var(--c-window-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titlebar */
+.terminal-titlebar {
+  background-color: #2d2d2d;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.titlebar-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.titlebar-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  position: relative;
+}
+
+.titlebar-button:hover {
+  opacity: 0.8;
+}
+
+.titlebar-button:active {
+  transform: scale(0.95);
+}
+
+.titlebar-button--close {
+  background-color: var(--c-btn-close);
+}
+
+.titlebar-button--minimize {
+  background-color: var(--c-btn-minimize);
+}
+
+.titlebar-button--maximize {
+  background-color: var(--c-btn-maximize);
+}
+
+/* Power off overlay */
+.power-off-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.power-off-overlay.show {
+  display: flex;
+}
+
+.power-on-button {
+  background-color: var(--c-green);
+  color: #000;
+  border: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.power-on-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--c-green);
+}
+
+.power-on-button:active {
+  transform: scale(0.95);
+}
+
+.power-icon {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: #000;
+  transition: all 0.3s;
+}
+
+.power-on-button:hover .power-icon {
+  stroke: #000;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,0.5));
+}
+
+/* Minimize popup */
+.minimize-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--c-window-bg);
+  border: 2px solid var(--c-green);
+  border-radius: 8px;
+  padding: 20px;
+  color: var(--c-white);
+  font-family: inherit;
+  z-index: 10000;
+  display: none;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.minimize-popup.show {
+  display: block;
+  animation: popIn 0.3s ease-out;
+}
+
+.minimize-popup button {
+  background-color: var(--c-green);
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 10px;
+}
+
+/* Theme selector */
+.theme-selector {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--c-window-bg);
+  border: 2px solid var(--c-blue);
+  border-radius: 8px;
+  padding: 20px;
+  color: var(--c-white);
+  font-family: inherit;
+  z-index: 10000;
+  display: none;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.theme-selector.show {
+  display: block;
+  animation: popIn 0.3s ease-out;
+}
+
+.theme-button {
+  background-color: var(--c-dim);
+  color: var(--c-white);
+  border: 1px solid var(--c-blue);
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  margin: 5px;
+  transition: all 0.2s;
+}
+
+.theme-button:hover {
+  background-color: var(--c-blue);
+  color: #000;
+}
+
+/* Terminal minimized state */
+.terminal-window.minimized {
+  transform: scale(0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { 
+    opacity: 0; 
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to { 
+    opacity: 1; 
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Theme variations */
+.terminal-window.theme-matrix {
+  --c-green:  #00ff00;
+  --c-yellow: #ffff00;
+  --c-red:    #ff0000;
+  --c-blue:   #0080ff;
+  --c-purple: #ff00ff;
+  --c-dim:    #008000;
+  --c-white:  #00ff00;
+  --c-prompt: #00ff00;
+  --c-bg:     #000000;
+  --c-window-bg: #001100;
+}
+
+.terminal-window.theme-cyberpunk {
+  --c-green:  #ff0080;
+  --c-yellow: #ffff00;
+  --c-red:    #ff0040;
+  --c-blue:   #00ffff;
+  --c-purple: #ff00ff;
+  --c-dim:    #800080;
+  --c-white:  #ff0080;
+  --c-prompt: #00ffff;
+  --c-bg:     #0a0a0a;
+  --c-window-bg: #090409;
+}
+
+.terminal-window.theme-retro {
+  --c-green:  #00aa00;
+  --c-yellow: #aa5500;
+  --c-red:    #aa0000;
+  --c-blue:   #0000aa;
+  --c-purple: #aa00aa;
+  --c-dim:    #555555;
+  --c-white:  #aaaaaa;
+  --c-prompt: #00aa00;
+  --c-bg:     #000000;
+  --c-window-bg: #222222;
+}
+
+.titlebar-title {
+  color: #888;
+  font-size: 12px;
+  flex: 1;
+  text-align: center;
+}
+
+/* Terminal body */
+.terminal-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-body::-webkit-scrollbar {
+  display: none;
+}
+
+.terminal-body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.terminal-output {
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+.terminal-output-line {
+  margin-bottom: 2px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Color classes */
+[data-color="green"]  { color: var(--c-green);  }
+[data-color="yellow"] { color: var(--c-yellow); }
+[data-color="red"]    { color: var(--c-red);    }
+[data-color="blue"]   { color: var(--c-blue);   }
+[data-color="purple"] { color: var(--c-purple); }
+[data-color="dim"]    { color: var(--c-dim);    }
+[data-color="white"]  { color: var(--c-white);  }
+
+/* Input line */
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.terminal-prompt {
+  color: var(--c-prompt);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--c-white);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  caret-color: var(--c-white);
+  position: relative;
+}
+
+.terminal-input::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background-color: var(--c-white);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Mobile keyboard shortcuts */
+.mobile-keyboard-shortcuts {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #2d2d2d;
+  padding: 10px;
+  gap: 8px;
+  justify-content: center;
+  border-top: 1px solid #1a1a1a;
+  z-index: 1000;
+}
+
+.shortcut-btn {
+  background-color: #3d3d3d;
+  color: var(--c-white);
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.shortcut-btn:active {
+  background-color: #4d4d4d;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .terminal-window {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  body {
+    font-size: 12px;
+  }
+
+  .mobile-keyboard-shortcuts {
+    display: flex;
+  }
+
+  .terminal-body {
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .titlebar-title {
+    font-size: 10px;
+  }
+
+  .terminal-body {
+    padding: 15px;
+  }
+}
